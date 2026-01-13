@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Work / Art Video Switch</title>
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  color:#fff; /* GENEL RENK GERİ ALINDI */
+  font-family:Helvetica, Arial, sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition:background-color .4s ease;
+}
+
+#modeText{
+  margin-top:72px;
+  margin-bottom:16px;
+  font-size:72px;
+  letter-spacing:2px;
+  color:darkred;
+}
+#modeText span{
+  display:none;
+}
+
+
+#startBtn{
+  margin:40px 0;
+  padding:12px 28px;
+  font-size:18px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+}
+
+
+#wrap{
+  position:relative;
+  width:80%;
+  max-width:900px;
+  aspect-ratio:16/9;
+}
+
+
+video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:10px;
+  transition:opacity .4s;
+}
+#videoB{ opacity:0; }
+
+
+#label{
+  position:absolute;
+  top:16px;
+  left:16px;
+  padding:8px 12px;
+  background:rgba(0,0,0,.6);
+  border-radius:8px;
+  font-size:14px;
+  letter-spacing:1px;
+  color:#fff;
+}
+
+
+section article{
+  text-align:center;
+  color:darkred;
+}
+
+
+.keyBox{
+  margin-top:8px;
+  width:56px;
+  height:56px;
+  border:1px solid darkred;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  color:darkred;
+}
+</style>
+</head>
+
+<body>
+
+
+<div id="modeText">
+  <span id="workText">work</span>
+  <span id="artText">art</span>
+</div>
+
+<button id="startBtn">İzlemek için tıkla</button>
+
+
+<div id="wrap">
+  <div id="label">work</div>
+  <video id="videoA" src="video1.mp4"></video>
+  <video id="videoB" src="video2.mp4"></video>
+</div>
+
+
+<section style="display:flex;gap:64px;margin:28px 0;">
+  <article>
+    for work
+    <div class="keyBox">W</div>
+  </article>
+
+  <article>
+    for art
+    <div class="keyBox">A</div>
+  </article>
+</section>
+
+<script>
+const A = document.getElementById("videoA");
+const B = document.getElementById("videoB");
+const workText = document.getElementById("workText");
+const artText = document.getElementById("artText");
+const label = document.getElementById("label");
+const startBtn = document.getElementById("startBtn");
+
+let running = false;
+
+
+startBtn.onclick = () => {
+  A.play();
+  B.play();
+
+  A.muted = false;
+  B.muted = true;
+
+  running = true;
+  startBtn.style.display = "none";
+
+  workText.style.display = "inline";
+  artText.style.display = "none";
+  label.innerText = "work";
+
+  document.body.style.backgroundColor = "darkgrey";
+};
+
+
+function switchCam(mode){
+  if(!running) return;
+
+  const t = A.currentTime;
+  A.currentTime = t;
+  B.currentTime = t;
+
+  if(mode === "work"){
+    A.style.opacity = 1;
+    B.style.opacity = 0;
+    A.muted = false;
+    B.muted = true;
+
+    workText.style.display = "inline";
+    artText.style.display = "none";
+    label.innerText = "work";
+
+    document.body.style.backgroundColor = "darkgrey";
+  }else{
+    A.style.opacity = 0;
+    B.style.opacity = 1;
+    A.muted = true;
+    B.muted = false;
+
+    workText.style.display = "none";
+    artText.style.display = "inline";
+    label.innerText = "art";
+
+    document.body.style.backgroundColor = "lightpink";
+  }
+}
+
+
+document.addEventListener("keydown", e => {
+  if(e.key === "w") switchCam("work");
+  if(e.key === "a") switchCam("art");
+});
+</script>
+
+</body>
+</html>
